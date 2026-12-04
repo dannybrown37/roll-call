@@ -19,7 +19,7 @@ repos:
         name: biome
         entry: npx biome check --no-errors-on-unmatched --files-ignore-unknown=true
         language: system
-        types_or: [javascript, ts, json, css, html]
+        types_or: [javascript, ts, json, css, html, markdown]
       - id: typecheck
         name: tsc
         entry: npx tsc --noEmit
