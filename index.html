@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roll Call</title>
+    <link rel="preload" href="/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to roll</a>
+    <header class="bar">
+      <h1>Roll Call</h1>
+      <select id="class-picker" aria-label="Class"></select>
+      <button id="manage" type="button">Classes</button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="view-roll" hidden>
+        <div class="entry">
+          <label for="q">Type a name from the card</label>
+          <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
+          <p id="status" role="status" aria-live="polite"></p>
+          <ol id="matches"></ol>
+          <p class="hint">Enter picks the top name · 1–9 picks by number · Esc clears · Ctrl+Z undoes</p>
+        </div>
+        <div class="tally">
+          <p><strong id="count"></strong> here</p>
+          <button id="undo" type="button">Undo</button>
+          <button id="finish" type="button" class="primary">Done</button>
+        </div>
+        <ul id="roster" class="roster"></ul>
+      </section>
+
+      <section id="view-absent" hidden>
+        <h2 id="absent-title">Absent</h2>
+        <ul id="absent-list" class="plain"></ul>
+        <div class="actions">
+          <button id="copy" type="button" class="primary">Copy list</button>
+          <button id="back" type="button">Back to cards</button>
+          <button id="reset" type="button">Start over</button>
+        </div>
+      </section>
+
+      <section id="view-classes" hidden>
+        <h2>Classes</h2>
+        <ul id="class-list" class="plain"></ul>
+        <form id="class-form">
+          <h3 id="form-title">Add a class</h3>
+          <label for="class-name">Name</label>
+          <input id="class-name" required placeholder="ENG 101, MWF 9am" />
+          <label for="class-roster">Students, one per line</label>
+          <textarea id="class-roster" rows="10" required placeholder="Garcia, Maria&#10;Bo Kim"></textarea>
+          <p class="hint">"Last, First" or "First Last". Paste a column from a spreadsheet works too.</p>
+          <div class="actions">
+            <button type="submit" class="primary">Save</button>
+            <button id="cancel-edit" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>Names stay in this browser. Nothing is sent anywhere.</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
