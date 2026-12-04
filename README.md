@@ -12,11 +12,11 @@ Names stay in this browser (localStorage). There is no server, no network call, 
 
 ## Keys
 
-| Key | Action |
-| --- | --- |
-| Enter | Mark the top match |
-| 1–9 | Mark that match |
-| Esc | Clear the box |
+| Key    | Action             |
+| ------ | ------------------ |
+| Enter  | Mark the top match |
+| 1–9    | Mark that match    |
+| Esc    | Clear the box      |
 | Ctrl+Z | Undo the last card |
 
 Tapping a match or a name in the roster also works, so a tablet without a keyboard is fine.
